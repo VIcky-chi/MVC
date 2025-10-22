@@ -1,0 +1,120 @@
+﻿@model WebApplication1.Models.Animation
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<style>
+    body {
+        background: #f9f0ff; /* 淡紫背景 */
+        color: #4b0082; /* 深紫文字 */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h1, h4 {
+        color: #a64ca6; /* 紫粉色標題 */
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .form-label {
+        color: #4b0082;
+        font-weight: 600;
+    }
+
+    .form-control {
+        border: 2px solid #d16ba5;
+        border-radius: 0.375rem;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #a64ca6;
+            box-shadow: 0 0 8px #d9b3e6;
+        }
+
+    .btn-primary {
+        background-color: #d16ba5;
+        border-color: #d16ba5;
+        font-weight: 600;
+        width: 100%;
+        padding: 0.5rem;
+        transition: background-color 0.3s ease;
+        border-radius: 0.375rem;
+    }
+
+        .btn-primary:hover {
+            background-color: #b05187;
+            border-color: #b05187;
+        }
+
+    .text-danger {
+        font-weight: 600;
+    }
+
+    .container-form {
+        max-width: 450px;
+        margin: 3rem auto;
+        padding: 2rem 2.5rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgb(166 76 166 / 0.15);
+        border: 1px solid #d9b3e6;
+    }
+
+    a.back-link {
+        display: inline-block;
+        margin-top: 1.5rem;
+        color: #a64ca6;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+        a.back-link:hover {
+            color: #b05187;
+            text-decoration: underline;
+        }
+</style>
+
+<div class="container-form">
+    <h1>新增動漫</h1>
+    <h4>動漫資訊</h4>
+    <form asp-action="Create" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Author" class="form-label"></label>
+            <input asp-for="Author" class="form-control" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Time" class="form-label"></label>
+            <input asp-for="Time" class="form-control" type="date" />
+            <span asp-validation-for="Time" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create</button>
+    </form>
+
+    <a asp-action="Index" class="back-link">← 回到首頁</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
